@@ -1,0 +1,45 @@
+name: CI Go - PR para dev
+
+on:
+  pull_request:
+    branches:
+      - dev
+    types: [opened, synchronize, reopened]
+
+jobs:
+  ci:
+    name: Build e Testes Go
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Configurar Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Exibir versão do Go
+        run: go version
+
+      - name: Baixar dependências
+        run: go mod download
+
+      - name: Validar formatação com gofmt
+        run: |
+          files=$(gofmt -l .)
+          if [ -n "$files" ]; then
+            echo "Os arquivos abaixo não estão formatados com gofmt:"
+            echo "$files"
+            exit 1
+          fi
+
+      - name: Executar go vet
+        run: go vet ./...
+
+      - name: Compilar aplicação
+        run: go build ./...
+
+      - name: Executar testes
+        run: go test ./... -v
