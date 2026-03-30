@@ -1,0 +1,30 @@
+# Bitrix24 Configuration
+BITRIX24_DOMAIN=controllab.bitrix24.com.br
+BITRIX24_WEBHOOK_CODE=xha7h7ge1st30ubj
+BITRIX24_COMITE_PROJECT_ID=724
+BITRIX24_RESPONSAVEL_COMITE_ID=536
+
+# Bitrix24 Field Names 
+BITRIX24_GITHUB_PROJECT_FIELD=UF_AUTO_886195591614 # Id custom field GitHubProjectName
+BITRIX24_GITHUB_ISSUE_ID_FIELD=UF_CRM_GITHUB_ID # ID custom fieal GitHubIssueId
+BITRIX24_DEADLINE_FIELD=DEADLINE
+BITRIX24_STATUS_FIELD=STATUS
+BITRIX24_RESPONSIBLE_FIELD=RESPONSIBLE_ID
+
+# Bitrix24 Notification Templates
+BITRIX24_NOTIFICATION_TEMPLATE1="Esta solicitação foi enviada para análise pelo comitê de desenvolvimento de sistemas através da subtarefa '[SUBTASK_TITLE]'. O prazo para análise do comitê é de até 15 dias."
+BITRIX24_NOTIFICATION_TEMPLATE2="Esta solicitação foi aprovada pelo comitê de desenvolvimento porém ainda não há um prazo definido para execução da mesma. As priorizações e definições de prazos ocorrem quinzenalmente. Você será notificado quando houver nova definição de prazos."
+BITRIX24_NOTIFICATION_TEMPLATE3="Esta solicitação está planejada para entrar em desenvolvimento nos próximos dias."
+
+# GitHub Configuration
+GITHUB_TOKEN=your_personal_access_token
+GITHUB_OWNER=your_org_or_username
+GITHUB_REPO=your_repo_name
+GITHUB_WEBHOOK_SECRET=your_github_webhook_secret
+
+# GitHub Field Names (for ProjectsV2/Custom Fields)
+GITHUB_DEADLINE_FIELD_NAME=Deadline
+GITHUB_STATUS_FIELD_NAME=Status
+
+# Server Configuration
+SERVER_PORT=8080
